@@ -32,7 +32,7 @@ bazel test //...
 | `toolchain/`                                                     | OpenTofu binary download and toolchain registration                                                                                                                                         |
 | `tofu/`                                                          | `@rules_tofu//tofu`, the toolchain's runnable `tofu` (rule in `tf/private/tofu_binary.bzl`)                                                                                                 |
 | `docs/`                                                          | `starlark_doc_extract` target per public `.bzl` file, shipped as the BCR `docs_url` archive                                                                                                 |
-| `tools/`                                                         | Maintainer tools (excluded from releases): `update_versions` pins OpenTofu releases; `format` formats the repository; `lint` lints every Starlark file                                      |
+| `tools/`                                                         | Maintainer tools (excluded from releases): `update_versions` pins OpenTofu releases; `format` formats the repository; `lint` lints every Starlark file; `bazelrc` copies `shared.bazelrc`   |
 | `tests/integration/`                                             | Bazel-in-Bazel integration tests ([`tests/integration/README.md`](tests/integration/README.md))                                                                                             |
 | `tests/tofu/`                                                    | Tests for `//tofu` used as another target's tool                                                                                                                                            |
 | `examples/`                                                      | Usage examples                                                                                                                                                                              |
@@ -162,6 +162,13 @@ lint warning, such as missing `Args:` or `Returns:` doc-string sections. An
 unformatted untracked Starlark file fails `//tools:lint` locally because
 `//tools:format` formats git-tracked files only. Suppress a deliberate warning
 in place with `# buildifier: disable=<warning>` and a reason.
+
+`bazel_style` also supplies the shared Bazel settings copied to
+[`tools/shared.bazelrc`](tools/shared.bazelrc) and imported by `.bazelrc`. Edit
+`bazelrc/shared.bazelrc` in `bazel_style`, not the copy. `//tools:bazelrc_test`
+fails while the copy is stale, and `bazel run //tools:bazelrc` refreshes it;
+`github-infra`'s Bazel updates run this when moving the `bazel_style` commit.
+Personal Bazel flags go in `.bazelrc.user`, which is gitignored.
 
 When adding a nested Bazel module under `e2e/` or `tests/integration/`:
 

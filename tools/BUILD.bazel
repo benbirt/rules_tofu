@@ -1,7 +1,8 @@
 # Maintainer tools. Dev-only: this package references dev dependencies
-# (bazel_style, rules_shell and the cosign downloads) and is excluded from the
-# release tarball by release_prep.sh.
+# (bazel_lib, bazel_style, rules_shell and the cosign downloads) and is
+# excluded from the release tarball by release_prep.sh.
 
+load("@bazel_lib//lib:write_source_files.bzl", "write_source_files")
 load("@bazel_style//:defs.bzl", "style")
 load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 
@@ -52,4 +53,12 @@ sh_binary(
     data = [":cosign"],
     env = {"COSIGN": "$(rlocationpath :cosign)"},
     deps = ["@bazel_tools//tools/bash/runfiles"],
+)
+
+# Copies benbirt/bazel-style's shared Bazel settings to tools/shared.bazelrc
+# for .bazelrc to import, since Bazel cannot import from another module:
+# `bazel run //tools:bazelrc`. `:bazelrc_test` fails while the copy is stale.
+write_source_files(
+    name = "bazelrc",
+    files = {"shared.bazelrc": "@bazel_style//bazelrc:shared.bazelrc"},
 )

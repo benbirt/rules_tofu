@@ -121,7 +121,11 @@ bazel_dep(name = "bazel_skylib", version = "1.9.2", dev_dependency = True)
 bazel_dep(name = "rules_bazel_integration_test", version = "0.37.1", dev_dependency = True)
 bazel_dep(name = "rules_shell", version = "0.10.0", dev_dependency = True)
 
-# Formatting and Starlark lint (//tools:format, :format.check and :lint).
+# write_source_files in tools/BUILD.bazel (//tools:bazelrc).
+bazel_dep(name = "bazel_lib", version = "3.8.0", dev_dependency = True)
+
+# Formatting, Starlark lint (//tools:format, :format.check and :lint) and
+# shared Bazel settings (tools/shared.bazelrc).
 bazel_dep(name = "bazel_style", version = "0.0.0", dev_dependency = True)
 git_override(
     module_name = "bazel_style",
