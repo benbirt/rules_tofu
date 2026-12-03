@@ -125,7 +125,7 @@ bazel_dep(name = "rules_shell", version = "0.10.0", dev_dependency = True)
 bazel_dep(name = "bazel_style", version = "0.0.0", dev_dependency = True)
 git_override(
     module_name = "bazel_style",
-    commit = "7643aa02b0cdd9bd5251de439478ca6ca4ea81e0",
+    commit = "a2227505bb5d35a4ebf6b6b927520d36db9b3096",
     remote = "https://github.com/benbirt/bazel-style.git",
 )
 
