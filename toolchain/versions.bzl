@@ -19,13 +19,27 @@ toolchain; see "The `tofu` binary" in `README.md`.
 # Follows the newest stable OpenTofu release. OpenTofu 1.12 is the oldest
 # release rules_tofu supports because the rules pass flags that older releases
 # lack, such as `tofu test -json-into` from 1.12.0; pin nothing older here.
-DEFAULT_VERSION = "1.13.9"
+DEFAULT_VERSION = "1.13.11"
 
 # Version -> { "<os>_<arch>": "<sha256>" }, newest first. Keys match the
 # <os>_<arch> suffix of OpenTofu's release archives,
 # tofu_<version>_<os>_<arch>.zip; PLATFORMS maps each key to Bazel's OS and CPU
 # constraints.
 KNOWN_VERSIONS = {
+    "1.13.11": {
+        "linux_amd64": "3bbd03884e96daa05e11c94ae3d785ba4506d945993c636868eb9b847e3298ba",
+        "linux_arm64": "9ac9aba534832edfa9d667a818841374ec04c3355dd22d746fc3ca66a50f4c6a",
+        "darwin_amd64": "52cb9745f7d2c0c60429afa2f775c5462345baed6888168c1df42b8ac32d873e",
+        "darwin_arm64": "4566b9368d342ea4761705f2b617a05af78fac37970aa9e7b572bd5027c50449",
+        "windows_amd64": "69c12bbd6b32a1f65bf7450a81085beae105ba40a06fc9d71f3009eac91182f0",
+    },
+    "1.13.10": {
+        "linux_amd64": "c1f0d6b34d8328f963d3b1ad10896fae30a6c6890596190ffef477dab991090f",
+        "linux_arm64": "e8febf96590c59f40bda6a3ea152847eebea8ec5efe7a39ba1d53a979e230cb3",
+        "darwin_amd64": "a730409490e1c7e7be358d2a247be7d19406821677ebd75a24ac78bbef1f9276",
+        "darwin_arm64": "fa2f3380ed2f1735bb0527a6ee431d8656e8d301e09a969cfc6c5f2885a7b190",
+        "windows_amd64": "643cbcb8d699a5aaf47da12ce8f9f715362f2fd84f10a407a32d44fbe2fe8e09",
+    },
     "1.13.9": {
         "linux_amd64": "bc44eb6b06446ba83bd4072114891987f590f66cca712737a7f1147c50c539ce",
         "linux_arm64": "04f7c93828b859d420269ed30f923ffebf09157b5d7fb95bf8d88a4d208b7fa3",
@@ -60,6 +74,13 @@ KNOWN_VERSIONS = {
         "darwin_amd64": "c4eea55d524073fc90244a035fb2c31a3f108bcedf16e7f449f0831e772d3287",
         "darwin_arm64": "6e03dc4d12df57c0f7da38cb963f28e8d0418eb6f0762a2fc5eb3988da6b396d",
         "windows_amd64": "cc19de2b9461d62ccf73d422703d939c44d6ffcd94e95bacf43752c34125f5d6",
+    },
+    "1.12.13": {
+        "linux_amd64": "4414965d848085690a5fde0a22a5d5d66eb02023054ac70f8d4bbf4c65f1ef69",
+        "linux_arm64": "ac8c3ebbd13d9ccdeaa76b10a1116d709b7e393c54d90f06b3e753b5fb7098c4",
+        "darwin_amd64": "e29e189e0a6665c6ee6557de821706b9d726478b20ea836378816dbfde1be850",
+        "darwin_arm64": "3a939a802f4fab7be5daae2f58f258781df03fbce550a1484b83139aeb87e5f9",
+        "windows_amd64": "e435ed246eaef1f0bb9fe331c52d3da9f6e20cd0fbb16f6f7c39d6d3bf082664",
     },
     "1.12.12": {
         "linux_amd64": "723df4d3044ca2e1fd8469d715a24869889c53e7f45458b1f2ea2e40e344789d",
