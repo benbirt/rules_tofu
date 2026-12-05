@@ -1,0 +1,15 @@
+# Bazel settings shared by benbirt's repositories. Copied to
+# tools/shared.bazelrc in each repository by `bazel run //tools:bazelrc`;
+# edit bazelrc/shared.bazelrc in benbirt/bazel-style, not the copy.
+
+common --enable_platform_specific_config
+common --incompatible_strict_action_env
+
+# Turn off aspect_tools_telemetry, pulled in by aspect_rules_lint and
+# aspect_rules_js; it otherwise reports Bazel and module versions to Aspect.
+# An empty value does not turn it off, because the module treats it as unset
+# and reports everything.
+common --repo_env=ASPECT_TOOLS_TELEMETRY=-all
+
+test --test_output=errors
+try-import %workspace%/.bazelrc.user

@@ -5,3 +5,4 @@ bazel-*
 # under BCR presubmit); don't commit them.
 /e2e/*/MODULE.bazel.lock
 /tests/integration/*/MODULE.bazel.lock
+.bazelrc.user
