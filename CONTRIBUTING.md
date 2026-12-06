@@ -253,9 +253,9 @@ version source, and BCR patches the release version into the published
 `MODULE.bazel`.
 
 1. Tag the commit as `vX.Y.Z` and push the tag, or trigger
-   [`.github/workflows/release.yaml`](.github/workflows/release.yaml) manually
+   [`.github/workflows/release.yml`](.github/workflows/release.yml) manually
    via `workflow_dispatch` for an existing tag.
-2. `release.yaml` runs
+2. `release.yml` runs
    [`.github/workflows/release_prep.sh`](.github/workflows/release_prep.sh) to
    build `rules_tofu-vX.Y.Z.tar.gz` and `rules_tofu-vX.Y.Z.docs.tar.gz`. The
    docs archive comes from `bazel build //docs:all` and backs `docs_url` in
