@@ -32,12 +32,12 @@ jobs:
       # never reach proxy.golang.org, whose timeouts have failed them.
       GO_REPOSITORY_USE_HOST_CACHE: "1"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Backs GO_REPOSITORY_USE_HOST_CACHE across runs so a run with unchanged
       # Go modules downloads none.
       - name: Restore the Go module cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/go/pkg/mod
           key: gomod-${{ runner.os }}-${{ hashFiles('go.sum') }}
@@ -61,7 +61,7 @@ jobs:
       # from). With the default key (MODULE.bazel alone), a lockfile-only
       # update or a provider fetched by the integration tests was never saved.
       - name: Set up Bazel
-        uses: bazel-contrib/setup-bazel@0.19.2
+        uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
         with:
           bazelisk-cache: true
           cache-save: ${{ github.ref == 'refs/heads/main' }}
@@ -126,7 +126,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Nested Bazel modules (e2e/smoke and the tests/integration
       # sub-workspaces) each carry their own .bazelversion:
@@ -170,7 +170,7 @@ jobs:
           done
 
       - name: Set up Bazel
-        uses: bazel-contrib/setup-bazel@0.19.2
+        uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
         with:
           bazelisk-cache: true
           cache-save: ${{ github.ref == 'refs/heads/main' }}
