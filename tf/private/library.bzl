@@ -269,5 +269,5 @@ def tf_library(name, srcs = None, deps = None, data = None, providers = None, mo
         providers = providers or [],
         module_source = module_source or "",
         module_version = module_version,
-        **kwargs
+        **kwargs,
     )

@@ -348,5 +348,5 @@ def tf_test(name, srcs, module, deps = None, data = None, providers = None, var_
         providers = providers or [],
         var_files = var_files or [],
         tags = tags,
-        **kwargs
+        **kwargs,
     )
