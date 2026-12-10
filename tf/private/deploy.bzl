@@ -249,26 +249,26 @@ def tf_deploy(name, srcs = None, deps = None, vars = None, var_files = None, dat
         data = data or [],
         providers = providers or [],
         allow_ephemeral_state = allow_ephemeral_state,
-        **dict(common_kwargs, **kwargs)
+        **dict(common_kwargs, **kwargs),
     )
 
     _tf_runner(
         name = name + ".plan",
         deploy = ":" + name,
         command = "plan",
-        **common_kwargs
+        **common_kwargs,
     )
 
     _tf_runner(
         name = name + ".apply",
         deploy = ":" + name,
         command = "apply",
-        **common_kwargs
+        **common_kwargs,
     )
 
     _tf_runner(
         name = name + ".destroy",
         deploy = ":" + name,
         command = "destroy",
-        **common_kwargs
+        **common_kwargs,
     )
