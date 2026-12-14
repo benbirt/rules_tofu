@@ -110,12 +110,10 @@ tf_modules.module(
 )
 use_repo(tf_modules, "tf_modules")
 
-# unittest/asserts for the Starlark tests under //toolchain/tests,
-# //tf/providers/tests and //tf/modules/tests. Dev-only, which is why those
-# tests are subpackages: //toolchain:BUILD.bazel, //tf/providers:BUILD.bazel
-# and //tf/modules:BUILD.bazel are loaded by downstream modules and must not
-# reference a dev-only repo.
-bazel_dep(name = "bazel_skylib", version = "1.9.2", dev_dependency = True)
+# Used for bzl_library in the packages downstream modules load and in
+# @tofu_toolchains, so this is not a dev_dependency. The Starlark unit tests
+# also load unittest/asserts from it.
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
 
 # Bazel-in-Bazel integration tests under //tests/integration.
 bazel_dep(name = "rules_bazel_integration_test", version = "0.37.1", dev_dependency = True)

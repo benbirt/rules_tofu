@@ -957,15 +957,16 @@ Then `bazel shutdown` so the new startup flags take effect.
   the first `)` after `module(`, so a parenthesis in a comment corrupts the BCR
   patch. That broke the 0.1.1 release.
 - Keep Starlark unit tests in `//toolchain/tests`, `//tf/providers/tests` and
-  `//tf/modules/tests`, and never reference `dev_dependency` repos
-  (`bazel_skylib`) from downstream-loaded `toolchain/BUILD.bazel`
-  (`:toolchain_type`), `tf/providers/BUILD.bazel` or `tf/modules/BUILD.bazel`.
-- Keep `dev_dependency` consumers out of the release archive (`CONTRIBUTING.md`,
-  "Releasing"; `release_prep.sh`), adding explicit prefix-anchored exclusions
+  `//tf/modules/tests`, and never reference `dev_dependency` repos from
+  `BUILD.bazel` files that ship in the release archive. `bazel_skylib` is a
+  normal dependency, for `bzl_library`.
+- Keep `dev_dependency` consumers and test-only packages out of the release
+  archive (`CONTRIBUTING.md`, "Releasing"; `release_prep.sh`), adding explicit prefix-anchored exclusions
   for any `tests` subpackage under a shipped directory.
-- Depend on `all_files` filegroups rather than `bzl_library` in `//docs`
-  (`CONTRIBUTING.md`, invariant 3), because `bazel_skylib` is a
-  `dev_dependency`.
+- Give every non-test `.bzl` file a `bzl_library` named after it, with `deps`
+  matching its `load`s, and depend on those in `//docs` (`CONTRIBUTING.md`,
+  invariant 3). `all_files` filegroups are only for
+  `//:local_repository_files`.
 - Keep the root, `e2e/smoke` and `tests/integration/*` `.bazelversion` files
   byte-identical (`cmp` in CI lint), and bump them all together. Nested modules
   are separate Bazelisk boundaries that never see the root pin.

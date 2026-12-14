@@ -101,7 +101,19 @@ _tofu_download = repository_rule(
 
 def _tofu_hub_impl(repository_ctx):
     repository_ctx.file("WORKSPACE", "")
-    lines = ["package(default_visibility = [\"//visibility:public\"])", "", "exports_files([\"binaries.bzl\", \"version\"])", ""]
+    lines = [
+        "load(\"@bazel_skylib//:bzl_library.bzl\", \"bzl_library\")",
+        "",
+        "package(default_visibility = [\"//visibility:public\"])",
+        "",
+        "exports_files([\"binaries.bzl\", \"version\"])",
+        "",
+        "bzl_library(",
+        "    name = \"binaries\",",
+        "    srcs = [\"binaries.bzl\"],",
+        ")",
+        "",
+    ]
 
     # tofu runs only on the execution platform across validation, launchers,
     # tests and pin, and rules select provider packages for that platform

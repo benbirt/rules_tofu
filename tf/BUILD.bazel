@@ -1,4 +1,21 @@
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+
 package(default_visibility = ["//visibility:public"])
+
+exports_files(
+    ["defs.bzl"],
+    visibility = ["//docs:__pkg__"],
+)
+
+bzl_library(
+    name = "defs",
+    srcs = ["defs.bzl"],
+    deps = [
+        "//tf/private:deploy",
+        "//tf/private:library",
+        "//tf/private:test",
+    ],
+)
 
 filegroup(
     name = "all_files",

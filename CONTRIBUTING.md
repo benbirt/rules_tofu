@@ -65,7 +65,11 @@ bazel test //...
    `@rules_tofu//toolchain:extensions.bzl` and
    `@rules_tofu//toolchain:toolchain.bzl`. Every public `.bzl` entry point has
    a `starlark_doc_extract` target in `docs/BUILD.bazel`; add one for any new
-   entry point.
+   entry point. Every `.bzl` file outside the test packages has a `bzl_library`
+   named after it whose `deps` match its `load`s; only the public entry points'
+   libraries are public. Add or update the `bzl_library` when adding a file or
+   a `load`. `bazel build //docs:all` fails if a `bzl_library` or `deps` entry
+   reached from a public entry point is missing.
 4. Deploy launchers are ordinary executables. `tf_deploy`'s `.plan`, `.apply`
    and `.destroy` scripts find their runfiles tree and state directory relative
    to `$0`, so they work both under `bazel run` and when run directly. Neither
@@ -274,7 +278,7 @@ version source, and BCR patches the release version into the published
 Published BCR versions are immutable; to retract one, yank it via
 `.bcr/metadata.template.json`.
 
-`release_prep.sh` excludes `docs/`, which only feeds the docs archive, and
-every package that references a `dev_dependency`: `examples/`, `tests/`,
-`tools/`, `toolchain/tests/`, `tf/providers/tests/` and `tf/modules/tests/`.
-It keeps `e2e/` and `.bcr/` for BCR presubmit.
+`release_prep.sh` excludes `docs/`, which only feeds the docs archive;
+`examples/`, `tests/` and `tools/`, which reference a `dev_dependency`; and
+the test-only packages `toolchain/tests/`, `tf/providers/tests/` and
+`tf/modules/tests/`. It keeps `e2e/` and `.bcr/` for BCR presubmit.
