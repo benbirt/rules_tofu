@@ -1,4 +1,37 @@
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+
 package(default_visibility = ["//visibility:public"])
+
+exports_files(
+    ["extensions.bzl"],
+    visibility = ["//docs:__pkg__"],
+)
+
+bzl_library(
+    name = "extensions",
+    srcs = ["extensions.bzl"],
+    deps = [
+        ":lock",
+        ":source",
+        "//tf/private:fetched_tree",
+        "//tf/private:repo_metadata",
+        "//toolchain:versions",
+    ],
+)
+
+bzl_library(
+    name = "lock",
+    srcs = ["lock.bzl"],
+    visibility = ["//visibility:private"],
+    deps = [":source"],
+)
+
+bzl_library(
+    name = "source",
+    srcs = ["source.bzl"],
+    visibility = ["//visibility:private"],
+    deps = ["//toolchain:versions"],
+)
 
 filegroup(
     name = "all_files",

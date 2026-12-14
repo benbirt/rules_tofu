@@ -5,13 +5,14 @@
 # workflow with the tag as $1.
 #
 # Archive exclusions live here rather than in .gitattributes so ordinary
-# `git archive` runs are unaffected. Drop examples/, tests/, tools/,
-# toolchain/tests/, tf/providers/tests/ and tf/modules/tests/: consumers do not
-# need them and they reference dev-only repos unavailable to downstream
-# modules. Drop docs/ because it feeds the docs archive below. Git pathspecs
-# are prefix-anchored, so a tests package nested under a shipped directory
-# needs its own exclusion. Keep e2e/ and .bcr/, which BCR reads from the
-# extracted archive (e2e/smoke and the .bcr/ templates).
+# `git archive` runs are unaffected. Drop examples/, tests/ and tools/, which
+# reference dev-only repos unavailable to downstream modules, and the
+# test-only packages toolchain/tests/, tf/providers/tests/ and
+# tf/modules/tests/; consumers need none of them. Drop docs/ because it feeds
+# the docs archive below. Git pathspecs are prefix-anchored, so a tests
+# package nested under a shipped directory needs its own exclusion. Keep e2e/
+# and .bcr/, which BCR reads from the extracted archive (e2e/smoke and the
+# .bcr/ templates).
 set -o errexit -o nounset -o pipefail
 
 # Tag, e.g. v0.1.0. Strip the leading 'v' to match strip_prefix

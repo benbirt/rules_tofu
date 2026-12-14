@@ -1,4 +1,128 @@
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+
 package(default_visibility = ["//tf:__subpackages__"])
+
+bzl_library(
+    name = "deploy",
+    srcs = ["deploy.bzl"],
+    deps = [
+        ":init_action",
+        ":providers",
+        ":runner",
+        ":var_files_check",
+        ":work_tree",
+        "//toolchain",
+    ],
+)
+
+bzl_library(
+    name = "fetched_tree",
+    srcs = ["fetched_tree.bzl"],
+)
+
+# No dep for @go_host_compatible_sdk_label//:defs.bzl: rules_go declares no
+# bzl_library or exports_files target for it.
+bzl_library(
+    name = "host_tools",
+    srcs = ["host_tools.bzl"],
+    visibility = ["//visibility:private"],
+)
+
+bzl_library(
+    name = "init_action",
+    srcs = ["init_action.bzl"],
+    visibility = ["//visibility:private"],
+    deps = [
+        ":work_tree",
+        "//toolchain",
+    ],
+)
+
+bzl_library(
+    name = "library",
+    srcs = ["library.bzl"],
+    deps = [
+        ":init_action",
+        ":providers",
+        ":work_tree",
+        "//toolchain",
+    ],
+)
+
+bzl_library(
+    name = "pin",
+    srcs = ["pin.bzl"],
+    deps = [
+        ":work_tree",
+        "//toolchain",
+    ],
+)
+
+bzl_library(
+    name = "provider",
+    srcs = ["provider.bzl"],
+    deps = [":providers"],
+)
+
+bzl_library(
+    name = "providers",
+    srcs = ["providers.bzl"],
+    visibility = ["//visibility:private"],
+)
+
+bzl_library(
+    name = "repo_metadata",
+    srcs = ["repo_metadata.bzl"],
+    visibility = [
+        "//tf:__subpackages__",
+        "//toolchain:__pkg__",
+    ],
+)
+
+bzl_library(
+    name = "runner",
+    srcs = ["runner.bzl"],
+    visibility = ["//visibility:private"],
+    deps = [
+        ":providers",
+        ":work_tree",
+        "//toolchain",
+    ],
+)
+
+bzl_library(
+    name = "test",
+    srcs = ["test.bzl"],
+    deps = [
+        ":init_action",
+        ":providers",
+        ":work_tree",
+        "//toolchain",
+    ],
+)
+
+bzl_library(
+    name = "tofu_binary",
+    srcs = ["tofu_binary.bzl"],
+    visibility = ["//visibility:private"],
+    deps = [
+        ":work_tree",
+        "//toolchain",
+    ],
+)
+
+bzl_library(
+    name = "var_files_check",
+    srcs = ["var_files_check.bzl"],
+    visibility = ["//visibility:private"],
+)
+
+bzl_library(
+    name = "work_tree",
+    srcs = ["work_tree.bzl"],
+    visibility = ["//visibility:private"],
+    deps = ["//toolchain"],
+)
 
 filegroup(
     name = "all_files",
