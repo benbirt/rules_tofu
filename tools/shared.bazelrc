@@ -5,6 +5,10 @@
 common --enable_platform_specific_config
 common --incompatible_strict_action_env
 
+# A source file is visible to other packages only if its package declares it
+# with exports_files.
+common --incompatible_no_implicit_file_export
+
 # Turn off aspect_tools_telemetry, pulled in by aspect_rules_lint and
 # aspect_rules_js; it otherwise reports Bazel and module versions to Aspect.
 # An empty value does not turn it off, because the module treats it as unset
