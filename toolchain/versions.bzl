@@ -19,13 +19,20 @@ toolchain; see "The `tofu` binary" in `README.md`.
 # Follows the newest stable OpenTofu release. OpenTofu 1.12 is the oldest
 # release rules_tofu supports because the rules pass flags that older releases
 # lack, such as `tofu test -json-into` from 1.12.0; pin nothing older here.
-DEFAULT_VERSION = "1.13.11"
+DEFAULT_VERSION = "1.13.12"
 
 # Version -> { "<os>_<arch>": "<sha256>" }, newest first. Keys match the
 # <os>_<arch> suffix of OpenTofu's release archives,
 # tofu_<version>_<os>_<arch>.zip; PLATFORMS maps each key to Bazel's OS and CPU
 # constraints.
 KNOWN_VERSIONS = {
+    "1.13.12": {
+        "linux_amd64": "8b3aaaedb04ee0744419d9af85b19f86f7c2e9573c1624bb6cadd3d7ed4634db",
+        "linux_arm64": "b7e63253f186194c3b6f3a394dc6b80ee3eda728d65014997cc38cec9d40f6cc",
+        "darwin_amd64": "2c49affe9dee02d066c03ea3c5f50222e89d3116bde0153029f6ce4d9295d033",
+        "darwin_arm64": "bf62a19ec5c3b3fbaf7209240abdb6a93e0d446b105977a82c37734799c52151",
+        "windows_amd64": "94cda459f6162a50fe1885dfc56ef38fd5407bccc61eea54bad82259d8397489",
+    },
     "1.13.11": {
         "linux_amd64": "3bbd03884e96daa05e11c94ae3d785ba4506d945993c636868eb9b847e3298ba",
         "linux_arm64": "9ac9aba534832edfa9d667a818841374ec04c3355dd22d746fc3ca66a50f4c6a",
@@ -74,6 +81,13 @@ KNOWN_VERSIONS = {
         "darwin_amd64": "c4eea55d524073fc90244a035fb2c31a3f108bcedf16e7f449f0831e772d3287",
         "darwin_arm64": "6e03dc4d12df57c0f7da38cb963f28e8d0418eb6f0762a2fc5eb3988da6b396d",
         "windows_amd64": "cc19de2b9461d62ccf73d422703d939c44d6ffcd94e95bacf43752c34125f5d6",
+    },
+    "1.12.14": {
+        "linux_amd64": "2754afa1695610074af722b37ac85dc7c8d7af52e0b6b5c0c8a0bfa036959da8",
+        "linux_arm64": "ded6340c6042e6aeddb611e0e316b224bf998839da3ea76e304e4bca7ada23bf",
+        "darwin_amd64": "e847e52e7d8f20fc33db52260d0457ba7f80fdc1f5b0d2421aacdbeee252a886",
+        "darwin_arm64": "0a1203d959ba2695206187a1b5bf035a52fd9a03d90d2a4f5a42ebd67d7042a9",
+        "windows_amd64": "a8ca0452ca8d608d75a57dcdae0dff5d1b4960343e4d1843487139c9f828ab16",
     },
     "1.12.13": {
         "linux_amd64": "4414965d848085690a5fde0a22a5d5d66eb02023054ac70f8d4bbf4c65f1ef69",
