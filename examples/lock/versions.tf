@@ -32,7 +32,7 @@ terraform {
     }
     posthog = {
       source  = "PostHog/posthog"
-      version = "1.1.10"
+      version = "1.1.13"
     }
     utils = {
       source  = "cloudposse/utils"
