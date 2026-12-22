@@ -3,7 +3,7 @@ module github.com/benbirt/rules_tofu
 go 1.25.0
 
 require (
-	github.com/hashicorp/hcl/v2 v2.25.0
+	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/opentofu/registry-address/v2 v2.0.0-20260307135325-45f3562374e4
 )
 
